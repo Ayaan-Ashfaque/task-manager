@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+    
+    <head>
+        <title>home</title>
+    </head>
+
+
+    <body>
+        <br>
+        <h1 style="display:flex; justify-content: center;" >Enter tasks</h1>
+        <br>
+        <div style="display:flex; justify-content: center;">
+         <form method="post">
+            {% csrf_token %}
+            {{ form }}
+            <input type="text" name="task" placeholder="Enter a task"> 
+            <input style="width: 55px;" type="number" name="priority" placeholder="priority" min="1" max="5">
+            <button type="submit">submit</button>
+         </form>
+        </div>
+    </body>
+</html>
