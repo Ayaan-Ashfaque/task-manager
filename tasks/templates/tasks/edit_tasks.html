@@ -6,9 +6,37 @@
    </head>
 
    <body>
-     
+      <div style="display:flex; justify-content: center;">
+      {% if tasks %}
+      <table>
+         <thead>
+            <tr>
+              <th>Task</th>
+              <th>Priority</th>
+            </tr>
+         </thead> 
+         <tbody>  
+         {%for task in tasks%}
+           <tr>
+            <td>{{task.1}}</td>
+            <td>{{task.0}}</td>
+            
+            <td>
+                  <form method="post" action="{% url 'delete_task' forloop.counter0 %}">
+                    {% csrf_token %}
+                    <button type="submit">check</button>
+                  </form>
+            </td>
+            
+           </tr>                     
+         {% endfor %}
+         </tbody>
 
-
+      </table>   
+      {% else %}
+          <p>No tasks yet. Add one from the home page.</p>
+      {% endif %}
+      </div>
 
    </body>
 

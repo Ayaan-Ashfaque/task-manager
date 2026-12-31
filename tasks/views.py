@@ -1,6 +1,6 @@
 from django.shortcuts import render
-
-from . import constants
+from django.shortcuts import render, redirect
+from .static import constants
 # Create your views here.
 
 def addtasks(request):
@@ -10,4 +10,11 @@ def addtasks(request):
 
 
 def edit_tasks(request):
-   return render(request,"tasks/edit_tasks.html")
+   return render(request,"tasks/edit_tasks.html",{'tasks':constants.tasks})
+
+
+
+def delete_task(request,index):
+   if request.method=="POST" and index<len(constants.tasks):
+      constants.tasks.pop(index)
+   return redirect("edit")
